@@ -234,7 +234,7 @@ def main():
         fqdn = dev.get("fqdn") or f"{dev.get('name')}.prod.northwind.internal"
         body = {"name": dev.get("name"), "fqdn": fqdn, "ip_address": dev.get("ip") or "",
                 "u_environment": "production", "install_status": "1",
-                "operational_status": "1", "discovery_source": "Device42"}
+                "operational_status": "1"}
         plan_creates.append(("cmdb_ci_server", body,
                              lambda rec, nm=nm: norm(rec.get("name")) == nm or norm(rec.get("fqdn")).startswith(nm)))
 
@@ -255,7 +255,7 @@ def main():
         if not decommissioned:
             continue
         plan_patches.append(("cmdb_ci_server", s["sys_id"],
-                             {"install_status": "7", "operational_status": "6"},
+                             {"install_status": "7"},
                              lambda rec: str(rec.get("install_status")) == "7"))
         serial = s.get("serial_number") or s.get("u_serial")
         if serial and archived_id is not None:
